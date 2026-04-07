@@ -8,6 +8,8 @@ WebSerial / JavaScript implementation for FNIRSI - DPS-150
 
 This is a simple implementation of the FNIRSI - DPS-150 protocol in JavaScript. It is intended to be used with the WebSerial API, which is currently only available in Chrome.
 
+The repository now also includes a small Node.js CLI for basic device control over a serial port.
+
 https://www.fnirsi.com/products/dps-150
 
 ## FNIRSI - DPS-150 
@@ -70,6 +72,36 @@ npx serve .
 ```
 
 Then open the displayed local URL in Google Chrome.
+
+## Node CLI
+
+Install dependencies:
+
+```sh
+npm install
+```
+
+Run the CLI with a specific serial device path:
+
+```sh
+node ./bin/fnirsi-dps-150.js --port /dev/ttyUSB0 status
+node ./bin/fnirsi-dps-150.js --port /dev/ttyUSB0 on
+node ./bin/fnirsi-dps-150.js --port /dev/ttyUSB0 off
+node ./bin/fnirsi-dps-150.js --port /dev/ttyUSB0 set voltage 12.0
+node ./bin/fnirsi-dps-150.js --port /dev/ttyUSB0 set current 1.5
+node ./bin/fnirsi-dps-150.js --port /dev/ttyUSB0 watch
+```
+
+If exactly one serial port is available, `--port` can be omitted and the CLI will select it automatically.
+
+Available commands:
+
+- `status` prints the current device state.
+- `on` enables the output.
+- `off` disables the output.
+- `set voltage <value>` updates the voltage setpoint.
+- `set current <value>` updates the current setpoint.
+- `watch` polls and prints live output readings until interrupted.
 
 ## Protocol
 

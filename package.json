@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "description": "WebSerial JavaScript implementation for FNIRSI DPS-150",
   "type": "module",
+  "bin": {
+    "fnirsi-dps-150": "./bin/fnirsi-dps-150.js"
+  },
   "scripts": {
     "test": "CI=1 vitest",
     "test:node": "CI=1 vitest --project=node",
@@ -22,6 +25,10 @@
   ],
   "author": "cho45",
   "license": "MIT",
+  "dependencies": {
+    "commander": "^14.0.1",
+    "serialport": "^13.0.0"
+  },
   "devDependencies": {
     "@playwright/test": "^1.58.1",
     "@vitest/browser": "^3.2.4",
