@@ -659,7 +659,6 @@ describe('DPS150', () => {
       // 少し待ってからログを確認
       await new Promise(resolve => setTimeout(resolve, 10));
       
-      expect(consoleSpy).toHaveBeenCalledWith('start', mockPort);
       expect(consoleSpy).toHaveBeenCalledWith('reading...');
       
       consoleSpy.mockRestore();

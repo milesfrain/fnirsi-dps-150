@@ -66,7 +66,6 @@ export class DPS150 {
 	}
 
 	async start() {
-		console.log('start', this.port);
 		await this.port.open({
 			baudRate: 115200,
 			bufferSize: 1024,
@@ -308,11 +307,6 @@ export class DPS150 {
 						d31, d32, d37, d38, d39, d40, d41, d42, d43
 					});
 					*/
-					// dump unknwon data
-					console.log(c5.length, {
-						d31, d33, d39, d40, d41, d42, d43
-					});
-
 					callback({
 						inputVoltage: d1,
 						setVoltage: d2,
